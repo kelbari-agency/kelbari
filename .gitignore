@@ -15,3 +15,6 @@ __pycache__/
 
 # Build output
 dist/
+
+# IndexNow plugin state (kept in Netlify build cache, not in git)
+.indexnow/

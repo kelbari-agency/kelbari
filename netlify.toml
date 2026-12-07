@@ -10,6 +10,12 @@
 [build.environment]
   NODE_VERSION = "20"
 
+# After every production deploy: submit the pages whose content changed to IndexNow
+# (Bing, Yandex and others), and keep the sitemap's <lastmod> dates honest.
+# Code in netlify/plugins/indexnow/. It never fails a build; results appear in the deploy summary.
+[[plugins]]
+  package = "/netlify/plugins/indexnow"
+
 # Serverless functions (the password-gated Document Studio at /studio).
 [functions]
   directory = "netlify/functions"

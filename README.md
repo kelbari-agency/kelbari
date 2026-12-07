@@ -62,7 +62,7 @@ npx serve dist
 - **Generated pages:** `/web-development/`, `/saas/`, `/digital-marketing/` and `/graphic-design/` (copy in `tools/content/services.json`), plus `/work/<slug>/` for every project with a gallery. Each has its own title, description, canonical URL, social tags, breadcrumbs and structured data (Service, FAQPage, CreativeWork, BreadcrumbList).
 - **About page and AI summary:** `/about/` collects the facts about Kelbari in one place, and `/llms.txt` is a plain-text summary (name, location, founders, services, work, contact) that AI assistants can read. The home page's "Kelbari, in short" questions are also published as FAQPage structured data.
 - **Blog:** every `tools/content/blog/<slug>.md` becomes `/blog/<slug>/` with BlogPosting structured data, a table of contents and related articles. The build also writes `/blog/` (all articles), the RSS feed `/blog/feed.xml` and a "Guides" list on each service page. Articles are not shown on the home page; the Blog link in the menu and footer leads to them.
-- **Sitemap:** `sitemap.xml` lists every page and its images.
+- **Sitemap:** `sitemap.xml` lists every page and its images. After the deploy, the IndexNow plugin keeps each page's `<lastmod>` at the date its content last changed.
 - **Speed:** the four scripts become one minified, fingerprinted file cached for a year; the CSS is minified and inlined, so nothing blocks the first paint; every HTML page is minified.
 
 On the home page, clicking a gallery project opens it in the on-page viewer and the address bar shows `/work/<slug>/`. Opening that address directly (or from Google) loads the full standalone page.
@@ -161,8 +161,9 @@ These need your accounts, so they can't be done from the code:
 3. **Google Business Profile:** create one for Kelbari (a service-area business can hide its street address).
 4. **Directory listings:** Clutch, GoodFirms, DesignRush and TechBehemoths are where agency buyers compare firms; list Kelbari on each with a link to kelbari.net.
 5. **LinkedIn company page:** link to kelbari.net, and share each new project page and blog article when it goes up.
-6. **Bing and IndexNow:** `public/5c33b75a76d75576cbbbb0cd9ac821b8.txt` is the site's IndexNow key. To tell Bing (and other IndexNow engines) about a new or changed page, open `https://api.indexnow.org/indexnow?url=<page address>&key=5c33b75a76d75576cbbbb0cd9ac821b8` once.
-7. **After each new article:** in Search Console, paste the article's address into the search bar at the top and click **Request indexing**.
+6. **Bing Webmaster Tools:** add `https://kelbari.net/sitemap.xml` under **Sitemaps** (or import the site from Search Console).
+7. **IndexNow (automatic):** every production deploy runs `netlify/plugins/indexnow`. It finds the pages whose content changed since the last deploy, submits them to IndexNow (Bing, Yandex and others) using the key file `public/5c33b75a76d75576cbbbb0cd9ac821b8.txt`, and sets each page's `<lastmod>` in the sitemap to the date its content last changed. The result shows in the deploy summary on Netlify. Nothing to do by hand; "Clear cache and deploy" simply makes it submit every page once.
+8. **After each new article:** in Search Console, paste the article's address into the search bar at the top and click **Request indexing**.
 
 ## Accessibility and performance
 
